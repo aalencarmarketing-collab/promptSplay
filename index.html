@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Nutrição Inteligente com IA — Somaplay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-lima:#AADC33;
+    --verde-escuro:#1B3B2F;
+    --verde-dark:#122B22;
+    --bege:#F5F0E8;
+    --bege2:#EDE8DC;
+    --branco:#FFFFFF;
+    --cinza:#5A5754;
+    --cinza-claro:#9E9B96;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  html,body{
+    background:var(--bege);
+    color:var(--verde-escuro);
+    font-family:'Barlow',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+
+  body{padding-bottom:80px;}
+
+  /* ======= HEADER ======= */
+  .header{
+    background:var(--verde-escuro);
+    padding:0 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  /* formas geométricas decorativas */
+  .header::before{
+    content:'';
+    position:absolute;
+    top:-40px;right:-40px;
+    width:180px;height:180px;
+    background:var(--verde-lima);
+    clip-path:polygon(100% 0,100% 100%,0 100%);
+    opacity:.25;
+  }
+  .header::after{
+    content:'';
+    position:absolute;
+    bottom:-30px;left:-30px;
+    width:140px;height:140px;
+    background:var(--verde-lima);
+    clip-path:polygon(0 0,100% 0,0 100%);
+    opacity:.12;
+  }
+  .header-inner{
+    max-width:640px;
+    margin:0 auto;
+    padding:48px 0 40px;
+    position:relative;
+    z-index:1;
+  }
+  .logo{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:13px;font-weight:700;
+    letter-spacing:3px;text-transform:uppercase;
+    color:var(--verde-lima);
+    margin-bottom:20px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo::before{
+    content:'';display:block;
+    width:24px;height:2px;
+    background:var(--verde-lima);
+    border-radius:2px;
+  }
+  h1{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:800;
+    font-size:46px;
+    line-height:.95;
+    text-transform:uppercase;
+    color:var(--branco);
+    margin-bottom:6px;
+    letter-spacing:-1px;
+  }
+  h1 span{color:var(--verde-lima);}
+  .h1-sub{
+    font-family:'Barlow',sans-serif;
+    font-weight:400;font-style:italic;
+    font-size:20px;color:var(--verde-lima);
+    margin-bottom:18px;
+    opacity:.85;
+  }
+  .header-desc{
+    font-size:15px;color:rgba(245,240,232,.7);
+    font-weight:400;max-width:400px;
+    line-height:1.6;
+  }
+
+  /* badge funcional */
+  .badge-row{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .badge{
+    background:rgba(170,220,51,.15);
+    border:1px solid rgba(170,220,51,.35);
+    color:var(--verde-lima);
+    font-size:11px;font-weight:700;
+    letter-spacing:1.4px;text-transform:uppercase;
+    padding:5px 12px;border-radius:20px;
+  }
+
+  /* ======= CONTEÚDO ======= */
+  .content{max-width:640px;margin:0 auto;padding:0 20px;}
+
+  /* ======= INSTRUÇÃO ======= */
+  .instrucao{
+    background:var(--verde-lima);
+    border-radius:16px;
+    padding:22px 20px;
+    margin:28px 0 20px;
+    display:flex;gap:16px;
+    align-items:flex-start;
+  }
+  .instrucao-icon{
+    flex:none;
+    width:44px;height:44px;
+    background:var(--verde-escuro);
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+  }
+  .instrucao-txt h2{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:800;font-size:20px;
+    text-transform:uppercase;
+    color:var(--verde-escuro);
+    margin-bottom:4px;
+    letter-spacing:.3px;
+  }
+  .instrucao-txt p{
+    font-size:14px;color:var(--verde-dark);
+    line-height:1.55;font-weight:400;
+  }
+  .instrucao-txt strong{font-weight:700;}
+
+  /* ======= PASSOS ======= */
+  .passos{margin:0 0 24px;}
+  .passos-titulo{
+    font-size:11px;letter-spacing:2.2px;text-transform:uppercase;
+    color:var(--cinza-claro);font-weight:600;
+    margin-bottom:12px;
+  }
+  .passo{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(27,59,47,.08);
+  }
+  .passo:last-child{border-bottom:none;}
+  .passo-num{
+    flex:none;
+    width:30px;height:30px;border-radius:50%;
+    background:var(--verde-lima);
+    color:var(--verde-escuro);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:16px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .passo-txt{font-size:14.5px;color:var(--cinza);padding-top:4px;line-height:1.5;}
+  .passo-txt b{color:var(--verde-escuro);font-weight:700;}
+  .chip{
+    display:inline-block;
+    background:var(--verde-escuro);
+    color:var(--verde-lima);
+    font-size:11.5px;font-weight:700;
+    padding:2px 9px;border-radius:5px;
+    letter-spacing:.2px;
+  }
+
+  /* ======= BOTÃO COPIAR ======= */
+  .btn-wrap{margin:28px 0 10px;text-align:center;}
+  .btn-copy{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;max-width:480px;
+    background:var(--verde-escuro);
+    color:var(--branco);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:22px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.8px;
+    padding:20px 28px;
+    border:none;border-radius:14px;
+    cursor:pointer;
+    box-shadow:0 6px 24px rgba(27,59,47,.25);
+    transition:transform .12s,background .18s,box-shadow .18s;
+    -webkit-appearance:none;appearance:none;
+    touch-action:manipulation;
+    -webkit-user-select:none;user-select:none;
+    position:relative;overflow:hidden;
+  }
+  .btn-copy::before{
+    content:'';
+    position:absolute;
+    top:0;right:0;
+    width:60px;height:60px;
+    background:var(--verde-lima);
+    clip-path:polygon(100% 0,100% 100%,0 0);
+    opacity:.18;
+  }
+  .btn-copy:active{transform:scale(.97);box-shadow:0 3px 12px rgba(27,59,47,.2);}
+  .btn-copy.done{background:var(--verde-lima);color:var(--verde-escuro);}
+  .btn-copy svg{width:22px;height:22px;flex-shrink:0;}
+  .btn-dica{
+    font-size:12.5px;color:var(--cinza-claro);
+    margin-top:10px;text-align:center;
+  }
+
+  /* ======= CONFIRMAÇÃO ======= */
+  .confirmacao{
+    display:none;
+    align-items:center;gap:12px;
+    background:rgba(170,220,51,.12);
+    border:1.5px solid var(--verde-lima);
+    border-radius:12px;
+    padding:14px 16px;
+    margin:16px 0;
+  }
+  .confirmacao.show{display:flex;}
+  .confirmacao-icon{
+    flex:none;width:36px;height:36px;
+    background:var(--verde-lima);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .confirmacao-txt{font-size:14px;color:var(--verde-escuro);font-weight:600;line-height:1.4;}
+  .confirmacao-txt span{display:block;font-weight:400;font-size:13px;color:var(--cinza);}
+
+  /* ======= ÁREA TEXTAREA (fallback) ======= */
+  .prompt-section{margin:28px 0;}
+  .prompt-label{
+    display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--cinza-claro);font-weight:600;
+    margin-bottom:12px;
+  }
+  .prompt-label::after{content:'';flex:1;height:1px;background:rgba(27,59,47,.15);}
+
+  .prompt-wrap{position:relative;}
+  .prompt-textarea{
+    width:100%;
+    min-height:280px;
+    background:var(--verde-escuro);
+    color:rgba(245,240,232,.85);
+    font-family:'Barlow',sans-serif;
+    font-size:13px;font-weight:400;
+    line-height:1.7;
+    padding:22px 20px;
+    border:none;border-radius:14px;
+    resize:none;outline:none;
+    -webkit-user-select:text;user-select:text;
+    -webkit-appearance:none;appearance:none;
+    -webkit-overflow-scrolling:touch;
+    caret-color:var(--verde-lima);
+    cursor:text;
+  }
+  .prompt-textarea::selection{background:rgba(170,220,51,.3);}
+
+  /* overlay no textarea */
+  .prompt-overlay{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(to top,rgba(27,59,47,1) 50%,transparent);
+    border-radius:0 0 14px 14px;
+    padding:22px 20px 18px;
+    pointer-events:none;
+    transition:opacity .3s;
+  }
+  .overlay-txt{
+    color:var(--verde-lima);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:16px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.5px;
+    text-align:center;
+  }
+  .overlay-sub{
+    color:rgba(245,240,232,.5);
+    font-size:12px;text-align:center;margin-top:3px;
+  }
+  .prompt-wrap.active .prompt-overlay{opacity:0;}
+
+  /* ======= NOTA ======= */
+  .note{
+    border-left:3px solid var(--verde-lima);
+    border-radius:0 10px 10px 0;
+    background:var(--bege2);
+    padding:14px 16px;
+    margin:24px 0;
+  }
+  .note-title{
+    font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--verde-escuro);font-weight:700;margin-bottom:5px;
+  }
+  .note p{font-size:13.5px;color:var(--cinza);line-height:1.6;}
+
+  /* ======= AJUDA ======= */
+  .ajuda{
+    text-align:center;
+    background:var(--verde-escuro);
+    border-radius:14px;
+    padding:20px;
+    margin:24px 0;
+  }
+  .ajuda p{font-size:14px;color:rgba(245,240,232,.7);margin-bottom:10px;}
+  .ajuda a{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--verde-lima);
+    color:var(--verde-escuro);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:16px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.5px;
+    padding:12px 22px;border-radius:10px;
+    text-decoration:none;
+    transition:opacity .15s;
+  }
+  .ajuda a:active{opacity:.85;}
+
+  /* ======= FOOTER ======= */
+  footer{
+    text-align:center;
+    padding:28px 20px 0;
+    border-top:1px solid rgba(27,59,47,.12);
+    margin-top:36px;
+  }
+  .footer-logo{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:18px;font-weight:800;
+    text-transform:uppercase;letter-spacing:1px;
+    color:var(--verde-escuro);margin-bottom:4px;
+  }
+  .footer-logo span{color:var(--verde-lima);}
+  .footer-tags{
+    font-size:11px;letter-spacing:1.8px;text-transform:uppercase;
+    color:var(--cinza-claro);font-weight:500;
+    margin-bottom:10px;
+  }
+  .footer-fine{font-size:11px;color:var(--cinza-claro);font-weight:300;}
+
+  /* ======= TOAST ======= */
+  .toast{
+    position:fixed;left:50%;bottom:24px;
+    transform:translateX(-50%) translateY(16px);
+    background:var(--verde-escuro);color:var(--branco);
+    padding:13px 22px;border-radius:30px;
+    font-size:14px;font-weight:600;
+    box-shadow:0 6px 24px rgba(0,0,0,.25);
+    border:1.5px solid var(--verde-lima);
+    opacity:0;pointer-events:none;
+    transition:all .25s ease;
+    white-space:nowrap;z-index:999;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media(min-width:480px){
+    h1{font-size:58px;}
+    .btn-copy{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">somaplay</div>
+    <h1>NUTRIÇÃO<br>INTELIGENTE<br><span>com IA</span></h1>
+    <div class="h1-sub">Seu prompt personalizado</div>
+    <p class="header-desc">Copie o texto abaixo e cole no ChatGPT para gerar seu plano alimentar em minutos.</p>
+    <div class="badge-row">
+      <div class="badge">Funcional</div>
+      <div class="badge">Wellness</div>
+      <div class="badge">Movimento</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- INSTRUÇÃO -->
+  <div class="instrucao">
+    <div class="instrucao-icon">👆</div>
+    <div class="instrucao-txt">
+      <h2>Como copiar no iPhone e Android</h2>
+      <p>Toque no botão verde escuro abaixo — funciona no <strong>iPhone</strong> e no <strong>Android</strong>.<br>
+      Se não funcionar: toque na <strong>caixa de texto</strong> → segure → <strong>Selecionar tudo</strong> → <strong>Copiar</strong>.</p>
+    </div>
+  </div>
+
+  <!-- PASSOS -->
+  <div class="passos">
+    <div class="passos-titulo">3 passos simples</div>
+    <div class="passo">
+      <div class="passo-num">1</div>
+      <div class="passo-txt"><b>Toque no botão abaixo</b> — funciona no iPhone e no Android.</div>
+    </div>
+    <div class="passo">
+      <div class="passo-num">2</div>
+      <div class="passo-txt"><b>Abra o ChatGPT</b> e segure o campo de mensagem → <span class="chip">Colar</span>.</div>
+    </div>
+    <div class="passo">
+      <div class="passo-num">3</div>
+      <div class="passo-txt">Troque cada <span class="chip">[preencher]</span> pelos seus dados e envie.</div>
+    </div>
+  </div>
+
+  <!-- BOTÃO -->
+  <div class="btn-wrap">
+    <button class="btn-copy" id="copyBtn" onclick="copiar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      <span id="btnLabel">Copiar o prompt</span>
+    </button>
+    <div class="btn-dica">✓ Funciona no iPhone, Android e computador.</div>
+  </div>
+
+  <!-- CONFIRMAÇÃO -->
+  <div class="confirmacao" id="confirmacao">
+    <div class="confirmacao-icon">✓</div>
+    <div class="confirmacao-txt">
+      Prompt copiado com sucesso!
+      <span>Agora abra o ChatGPT, cole e preencha seus dados.</span>
+    </div>
+  </div>
+
+  <!-- ÁREA TEXTAREA -->
+  <div class="prompt-section">
+    <div class="prompt-label">Ou copie manualmente daqui</div>
+    <div class="prompt-wrap" id="promptWrap">
+      <textarea
+        class="prompt-textarea"
+        id="promptTA"
+        readonly
+        spellcheck="false"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="off"
+      ></textarea>
+      <div class="prompt-overlay" id="promptOverlay">
+        <div class="overlay-txt">👆 Toque para selecionar</div>
+        <div class="overlay-sub">Segure → Selecionar tudo → Copiar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTA -->
+  <div class="note">
+    <div class="note-title">Usa outra ferramenta de IA?</div>
+    <p>Este método funciona em qualquer IA — ChatGPT, Gemini, Claude ou outra. Indicamos o ChatGPT por ser gratuito e fácil de usar.</p>
+  </div>
+
+  <!-- AJUDA -->
+  <div class="ajuda">
+    <p>Travou em algum passo?</p>
+    <a href="https://wa.me/5515996638639" target="_blank" rel="noopener">
+      💬 Chame no WhatsApp
+    </a>
+  </div>
+
+  <footer>
+    <div class="footer-logo">soma<span>play</span></div>
+    <div class="footer-tags">Funcional · Wellness · Movimento</div>
+    <div class="footer-fine">Material educativo. Não substitui acompanhamento profissional.</div>
+  </footer>
+
+</div><!-- /content -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROMPT = `Quero que você aja como um especialista em nutrição esportiva, composição corporal, menopausa, saúde metabólica e longevidade.
+
+Monte um plano alimentar personalizado baseado nas minhas informações.
+
+IMPORTANTE:
+- Crie uma estratégia realista e sustentável
+- Evite dietas extremas
+- Priorize saciedade, praticidade e preservação de massa muscular
+- Adapte a alimentação à minha rotina real
+- Considere meu objetivo principal
+- Use alimentos simples e acessíveis
+- Inclua sugestões de substituição
+- Organize tudo de forma prática e fácil de seguir
+
+MINHAS INFORMAÇÕES:
+IDADE: [preencher]
+SEXO: [preencher]
+ALTURA: [preencher]
+PESO: [preencher]
+CIRCUNFERÊNCIA ABDOMINAL (se souber): [preencher]
+OBJETIVO: [preencher]
+NÍVEL DE ATIVIDADE FÍSICA: [preencher]
+QUANTOS DIAS TREINA POR SEMANA: [preencher]
+TIPO DE TREINO: [preencher]
+COMO É SUA ROTINA: [preencher]
+HORÁRIOS QUE COSTUMA COMER: [preencher]
+ALIMENTOS QUE GOSTA: [preencher]
+ALIMENTOS QUE NÃO GOSTA: [preencher]
+RESTRIÇÕES OU INTOLERÂNCIAS: [preencher]
+TEM MUITA FOME OU COMPULSÃO: [preencher]
+SENTE MUITA VONTADE DE DOCE: [preencher]
+QUALIDADE DO SONO: [preencher]
+ORÇAMENTO PARA ALIMENTAÇÃO: [preencher]
+SE FOR MULHER - menopausa ou perimenopausa: [preencher]
+
+Agora monte:
+1. Estratégia alimentar personalizada
+2. Quantidade aproximada de proteínas por refeição
+3. Sugestão de café da manhã, almoço, jantar e lanches
+4. Opções de substituição
+5. Estratégias para saciedade e controle de compulsão
+6. Sugestões práticas para rotina corrida
+7. Lista básica de compras
+8. Estratégias para finais de semana
+9. Sugestão de organização alimentar simples
+10. Orientações para melhorar metabolismo e composição corporal
+
+No final, crie também uma versão resumida e fácil de salvar no celular.`;
+
+// preenche textarea
+const ta = document.getElementById('promptTA');
+ta.value = PROMPT;
+
+// toque no textarea → seleciona tudo
+ta.addEventListener('focus', () => {
+  document.getElementById('promptWrap').classList.add('active');
+  setTimeout(() => { ta.setSelectionRange(0, ta.value.length); }, 50);
+});
+
+// detecta cópia manual
+document.addEventListener('copy', () => mostrarConfirmacao());
+
+// botão copiar
+function copiar() {
+  const btn = document.getElementById('copyBtn');
+  const label = document.getElementById('btnLabel');
+
+  const sucesso = () => {
+    btn.classList.add('done');
+    label.textContent = '✓ Copiado!';
+    mostrarConfirmacao();
+    setTimeout(() => {
+      btn.classList.remove('done');
+      label.textContent = 'Copiar o prompt';
+    }, 3000);
+  };
+
+  const falhou = () => {
+    // fallback: seleciona o textarea para cópia manual
+    ta.focus();
+    ta.setSelectionRange(0, ta.value.length);
+    document.getElementById('promptWrap').classList.add('active');
+    document.getElementById('promptTA').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('Segure o texto abaixo → Selecionar tudo → Copiar');
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(PROMPT).then(sucesso).catch(() => fallbackCopiar(sucesso, falhou));
+  } else {
+    fallbackCopiar(sucesso, falhou);
+  }
+}
+
+function fallbackCopiar(sucesso, falhou) {
+  try {
+    const tmp = document.createElement('textarea');
+    tmp.value = PROMPT;
+    tmp.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;';
+    document.body.appendChild(tmp);
+    tmp.focus();
+    tmp.select();
+    tmp.setSelectionRange(0, 99999);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(tmp);
+    ok ? sucesso() : falhou();
+  } catch(e) { falhou(); }
+}
+
+function mostrarConfirmacao() {
+  document.getElementById('confirmacao').classList.add('show');
+  toast('✓ Copiado! Abra o ChatGPT e cole.');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
